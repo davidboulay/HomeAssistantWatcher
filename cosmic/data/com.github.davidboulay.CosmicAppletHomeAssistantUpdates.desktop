@@ -1,0 +1,14 @@
+[Desktop Entry]
+Name=Home Assistant Updates
+Comment=Watch Home Assistant for pending updates (core, OS, add-ons, device firmware) and install them
+Type=Application
+Exec=cosmic-applet-homeassistant-updates
+Terminal=false
+Categories=COSMIC;
+Keywords=COSMIC;Applet;Home;Assistant;HomeAssistant;Updates;Upgrade;Addons;Firmware;
+Icon=software-update-available-symbolic
+NoDisplay=true
+X-CosmicApplet=true
+X-CosmicShrinkable=true
+X-CosmicHoverPopup=Auto
+X-HostWaylandDisplay=true

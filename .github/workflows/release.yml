@@ -1,0 +1,79 @@
+name: Build & Release
+
+# Every push to main compile-checks the applet (build + tests). On a version
+# tag, the release job additionally publishes the binary, the desktop file
+# and a .deb.
+on:
+  push:
+    branches: ["main"]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  linux:
+    # Match Pop!_OS 24.04's glibc so the binary runs on the target.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libxkbcommon-dev libwayland-dev libdbus-1-dev \
+            libpulse-dev libpipewire-0.3-dev libinput-dev pkg-config
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: cosmic
+
+      - name: Test
+        working-directory: cosmic
+        run: cargo test --release --locked
+
+      - name: Build (release)
+        working-directory: cosmic
+        run: cargo build --release --locked
+
+      - name: Package .deb
+        if: startsWith(github.ref, 'refs/tags/')
+        working-directory: cosmic
+        run: |
+          cargo install cargo-deb --locked
+          cargo deb --no-build
+
+      - name: Stage assets
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          mkdir -p dist
+          cp cosmic/target/release/cosmic-applet-homeassistant-updates dist/
+          cp cosmic/data/com.github.davidboulay.CosmicAppletHomeAssistantUpdates.desktop dist/
+          # Stable asset name so releases/latest/download/… always works.
+          cp cosmic/target/debian/homeassistant-updates-watcher_*.deb dist/homeassistant-updates-watcher_amd64.deb
+
+      - uses: actions/upload-artifact@v4
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          name: linux
+          path: dist/*
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [linux]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true
