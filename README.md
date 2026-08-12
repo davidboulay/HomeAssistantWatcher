@@ -7,9 +7,9 @@
 **Home Assistant updates in your COSMIC panel** — Core, OS, add-ons and device firmware,<br>
 watched from a panel badge and installed with one click.
 
-[![Release](https://img.shields.io/github/v/release/davidboulay/HomeAssistantWatcher?style=flat-square&color=41BDF5&labelColor=1c1c1e)](https://github.com/davidboulay/HomeAssistantWatcher/releases/latest)
+[![Release](https://img.shields.io/github/v/release/davidboulay/HomeAssistantWatcher?style=flat-square&color=18BCF2&labelColor=1c1c1e)](https://github.com/davidboulay/HomeAssistantWatcher/releases/latest)
 [![CI](https://img.shields.io/github/actions/workflow/status/davidboulay/HomeAssistantWatcher/release.yml?branch=main&style=flat-square&label=build&labelColor=1c1c1e)](https://github.com/davidboulay/HomeAssistantWatcher/actions/workflows/release.yml)
-[![Platform](https://img.shields.io/badge/Linux%20%C2%B7%20COSMIC-41BDF5?style=flat-square&labelColor=1c1c1e&label=runs%20on)](#install)
+[![Platform](https://img.shields.io/badge/Linux%20%C2%B7%20COSMIC-18BCF2?style=flat-square&labelColor=1c1c1e&label=runs%20on)](#install)
 [![License](https://img.shields.io/github/license/davidboulay/HomeAssistantWatcher?style=flat-square&color=6b7280&labelColor=1c1c1e)](LICENSE)
 
 [**Install**](#install) · [Features](#features) · [Configure](#configure) · [How it works](#how-it-works) · [Building](#building-from-source)
