@@ -32,6 +32,14 @@ until they report done.
 A sibling of [TrueNAS Apps Watcher](https://github.com/davidboulay/TruenasAppsWatcher),
 which does the same for a TrueNAS SCALE box.
 
+<div align="center">
+
+<img src="docs/screenshot-cosmic.png" width="467" alt="The applet open on a COSMIC panel: the badge shows 7 pending updates, the popup lists them under Add-ons & integrations, and a progress bar reports Installing updates… 29% while they're applied">
+
+<sub>**COSMIC** — the badge counts what's installable; one click applies the lot, with live progress.</sub>
+
+</div>
+
 ## Features
 
 - **Panel badge with the pending count** — only *installable* updates light it
